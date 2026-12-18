@@ -1,7 +1,7 @@
 {
   "name": "snow-cover",
   "title": "Northern Hemisphere Snow Cover by Month Since 1966",
-  "description": "June snow cover in the Northern Hemisphere has shrunk by more than 40% since the late 1960s, from about 11.6 million to 6.5 million km², while January's has not changed. Snow-covered land area every month since November 1966, for the Northern Hemisphere, Eurasia and North America, from satellite charts analysed by the Rutgers Global Snow Lab. Updated monthly.",
+  "description": "June snow cover in the Northern Hemisphere has shrunk by more than 40% since the late 1960s, from an average of 11.6 million km² in 1967-1976 to 6.5 million in 2016-2025, while January's has not changed. Snow-covered land area every month since November 1966, for the Northern Hemisphere, Eurasia and North America, from satellite charts analysed by the Rutgers Global Snow Lab. Updated monthly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -19,7 +19,7 @@
   "licenses": [
     {
       "name": "CC-BY-4.0",
-      "title": "Chosen by DataHub: Rutgers publishes the series as a NOAA Climate Data Record, free to use, without a stated licence; DataHub applies CC BY 4.0 to its compilation. Credit the Rutgers University Global Snow Lab and the NOAA CDR Program.",
+      "title": "Chosen by DataHub: Rutgers publishes the series as a NOAA Climate Data Record, which NOAA makes openly available with no restrictions on use, asking only for acknowledgement; DataHub applies CC BY 4.0 to its compilation. Credit the Rutgers University Global Snow Lab and the NOAA CDR Program.",
       "path": "https://creativecommons.org/licenses/by/4.0/"
     }
   ],
@@ -133,7 +133,7 @@
     {
       "name": "june-snow",
       "title": "June snow cover has shrunk by more than 40% since the late 1960s",
-      "description": "Snow-covered land in the Northern Hemisphere in June (dark) and January (grey), km², 1967 to date.",
+      "description": "Snow-covered land in the Northern Hemisphere in June (dark) and January (grey), km², 1967 to date. June 1969 is missing in the source.",
       "resourceName": "january-june",
       "specType": "plot",
       "spec": {

@@ -4,7 +4,7 @@ Is the Northern Hemisphere losing its snow? This dataset gives the area of land 
 
 - **Early-summer snow has shrunk sharply.** June snow cover averaged 6.5 million km² in 2016-2025, against 11.6 million in 1967-1976: down by more than 40%. The record low was June 2012, at 4.9 million km².
 - **Winter snow has not.** January snow cover was about 47 million km² in both periods. The loss is in the melt season: May is down about 15% and June and July by more than 40%.
-- **Eurasia has lost the most.** Its June snow cover fell from 5.3 million to 1.9 million km² between the two periods; North America's from 6.4 million to 4.6 million (including Greenland).
+- **Eurasia has lost the most.** Its June snow cover fell from 5.3 million to 1.9 million km² between the two periods; North America's from 6.4 million to 4.6 million including Greenland, or from 4.3 million to 2.5 million without it.
 
 ## Data
 
@@ -15,7 +15,7 @@ Nine months between 1968 and 1971 are missing in the source (July 1968, June-Oct
 
 ## Method and caveats
 
-The series comes from weekly charts of snow cover drawn by NOAA analysts from satellite images, which the Rutgers Global Snow Lab converts into monthly areas; it is maintained as a NOAA Climate Data Record. The charts became more detailed in 1999, which affects the early summer months most, when snow is patchy; trends in the melt season are well established, but the size of the early values is less certain. Areas are snow on land only; Greenland's ice sheet counts as snow-covered all year.
+The series comes from weekly charts of snow cover drawn by NOAA analysts from satellite images until 1999, and since then from NOAA's daily snow product, which the Rutgers Global Snow Lab converts into weekly and monthly areas; it is maintained as a NOAA Climate Data Record. June declines in this record are steeper than in other snow datasets, and early charts overstated summer snow in parts of the Arctic, so the direction of the spring and summer decline is well established but its exact size is less certain. Areas are snow on land only. Greenland counts as almost entirely snow-covered, about 2.1 million km², in nearly every month, which softens the summer declines for North America and the hemisphere: without Greenland, the hemisphere's June snow cover fell by about 54%.
 
 ## Source and licence
 
