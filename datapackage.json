@@ -1,0 +1,205 @@
+{
+  "name": "snow-cover",
+  "title": "Northern Hemisphere Snow Cover by Month Since 1966",
+  "description": "June snow cover in the Northern Hemisphere has shrunk by more than 40% since the late 1960s, from about 11.6 million to 6.5 million km², while January's has not changed. Snow-covered land area every month since November 1966, for the Northern Hemisphere, Eurasia and North America, from satellite charts analysed by the Rutgers Global Snow Lab. Updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "snow cover extent",
+    "Northern Hemisphere snow cover",
+    "Rutgers Global Snow Lab",
+    "spring snow cover decline",
+    "June snow cover",
+    "snow cover climate data record",
+    "Eurasia snow cover",
+    "North America snow cover",
+    "climate change snow",
+    "NOAA CDR snow"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Chosen by DataHub: Rutgers publishes the series as a NOAA Climate Data Record, free to use, without a stated licence; DataHub applies CC BY 4.0 to its compilation. Credit the Rutgers University Global Snow Lab and the NOAA CDR Program.",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rutgers University Global Snow Lab, monthly snow cover extent (moncov files)",
+      "path": "https://climate.rutgers.edu/snowcover/"
+    },
+    {
+      "title": "Robinson, D. A., T. W. Estilow and NOAA CDR Program (2012), NOAA Climate Data Record of Northern Hemisphere Snow Cover Extent, Version 1, NOAA National Centers for Environmental Information, doi:10.7289/V5N014G9",
+      "path": "https://doi.org/10.7289/V5N014G9"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 70,
+    "gate": {
+      "resources": {
+        "snow-cover-monthly": {
+          "key": "date",
+          "dateField": "date",
+          "minRows": 700
+        },
+        "january-june": {
+          "key": "year",
+          "minRows": 59
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "snow-cover-monthly",
+      "path": "data/snow-cover-monthly.csv",
+      "title": "Monthly snow-covered land area, Northern Hemisphere, Eurasia and North America",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Month (first day)."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Month number, 1 to 12."
+          },
+          {
+            "name": "northern_hemisphere_km2",
+            "type": "integer",
+            "description": "Snow-covered land area in the Northern Hemisphere, square kilometres (including Greenland)."
+          },
+          {
+            "name": "eurasia_km2",
+            "type": "integer",
+            "description": "Snow-covered land area in Eurasia, square kilometres."
+          },
+          {
+            "name": "north_america_km2",
+            "type": "integer",
+            "description": "Snow-covered land area in North America including Greenland, square kilometres."
+          }
+        ],
+        "primaryKey": [
+          "date"
+        ]
+      }
+    },
+    {
+      "name": "january-june",
+      "path": "data/january-june.csv",
+      "title": "Northern Hemisphere snow cover in January and June, by year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "january_km2",
+            "type": "integer",
+            "description": "Snow-covered land in January, square kilometres."
+          },
+          {
+            "name": "june_km2",
+            "type": "integer",
+            "description": "Snow-covered land in June, square kilometres (missing for 1969)."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "june-snow",
+      "title": "June snow cover has shrunk by more than 40% since the late 1960s",
+      "description": "Snow-covered land in the Northern Hemisphere in June (dark) and January (grey), km², 1967 to date.",
+      "resourceName": "january-june",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 48,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            55000000
+          ],
+          "label": "Snow-covered land (km²)",
+          "tickFormat": "~s"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "year",
+            "y": "january_km2",
+            "stroke": "#8b929d",
+            "filter": [
+              {
+                "field": "january_km2",
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "june_km2",
+            "stroke": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "june_km2",
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1980,
+                "v": 51000000,
+                "t": "January"
+              },
+              {
+                "year": 1980,
+                "v": 13500000,
+                "t": "June"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "t",
+            "fontSize": 11,
+            "textAnchor": "start"
+          }
+        ]
+      }
+    }
+  ]
+}
