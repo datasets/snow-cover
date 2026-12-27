@@ -1,4 +1,4 @@
-Is the Northern Hemisphere losing its snow? This dataset gives the area of land covered by snow every month since November 1966, for the Northern Hemisphere as a whole and for Eurasia and North America, measured from satellite images by the Rutgers University Global Snow Lab. It is updated monthly.
+The Northern Hemisphere has lost more than 40% of its June snow since the late 1960s, and none of its January snow. This dataset gives the area of land covered by snow every month since November 1966, for the Northern Hemisphere as a whole and for Eurasia and North America, measured from satellite images by the Rutgers University Global Snow Lab. It is updated monthly.
 
 ## What stands out
 
